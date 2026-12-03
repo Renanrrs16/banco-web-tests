@@ -8,8 +8,11 @@ describe('Login', () => {
   it('Login com dados válidos deve permitir entrada no sistema', () => {
 
     //act
-    cy.get('#username').click().type('julio.lima')
-    cy.get('#senha').click().type('123456')
+    cy.fixture('credentials').then((credentials) => {
+    cy.get('#username').click().type(credentials.valida.usuario)
+    cy.get('#senha').click().type(credentials.valida.senha)
+    })
+
     cy.screenshot('login-data-filled')
     cy.contains('button', 'Entrar').click()
     cy.screenshot('login-success')
@@ -21,8 +24,11 @@ describe('Login', () => {
     it('Login com dados inválidos deve apresentar mensagem de erro', () => {
 
     //act
-    cy.get('#username').click().type('julio.lima')
-    cy.get('#senha').click().type('654321')
+    cy.fixture('credentials').then((credentials) => {
+    cy.get('#username').click().type(credentials.invalida.usuario)
+    cy.get('#senha').click().type(credentials.invalida.senha)
+    })
+
     cy.contains('button', 'Entrar').click()
 
     //assert
