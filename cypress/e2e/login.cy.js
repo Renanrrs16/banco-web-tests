@@ -1,7 +1,7 @@
 describe('Login', () => {
   beforeEach(() => {
     //arange
-    cy.visit(Cypress.expose('URL'))
+    cy.visit('/')
     cy.screenshot('login-page')
   })
 
