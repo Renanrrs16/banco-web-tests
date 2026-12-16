@@ -8,13 +8,7 @@ describe('Login', () => {
   it('Login com dados válidos deve permitir entrada no sistema', () => {
 
     //act
-    cy.fixture('credentials').then((credentials) => {
-    cy.get('#username').click().type(credentials.valida.usuario)
-    cy.get('#senha').click().type(credentials.valida.senha)
-    })
-
-    cy.screenshot('login-data-filled')
-    cy.contains('button', 'Entrar').click()
+    cy.fazerloginComCredenciaisValidas()
     cy.screenshot('login-success')
 
     //assert
@@ -24,14 +18,9 @@ describe('Login', () => {
     it('Login com dados inválidos deve apresentar mensagem de erro', () => {
 
     //act
-    cy.fixture('credentials').then((credentials) => {
-    cy.get('#username').click().type(credentials.invalida.usuario)
-    cy.get('#senha').click().type(credentials.invalida.senha)
-    })
-
-    cy.contains('button', 'Entrar').click()
+    cy.fazerloginComCredenciaisInvalidas()
 
     //assert
-   cy.get('.toast').should('contain.text', 'Erro no login. Tente novamente')
+   cy.VerificarMensagemNoToast('Erro no login. Tente novamente.')
   })
 })

@@ -1,27 +1,23 @@
 describe('Transferencia', () => {
     beforeEach(() => {
         cy.visit('/')
-        cy.fixture('credentials').then((credentials) => {
-            cy.get('#username').click().type(credentials.valida.usuario)
-            cy.get('#senha').click().type(credentials.valida.senha)
-        })
-        cy.contains('button', 'Entrar').click()
+        cy.fazerloginComCredenciaisValidas()
     })
     it('Deve transferir quando informo dados e valor validos ', () => {
+        //act
+        cy.realizarTransferencia('João da Silva', 'Maria Oliveira', '11')
 
-        cy.get('label[for="conta-origem"]').parent().as('campo-conta-origem')
-        cy.get('@campo-conta-origem').click()
-        cy.get('@campo-conta-origem').contains('João da Silva').click()
+        //assert
+        cy.verificarMensagemNoToast('Transferência realizada!')
 
-        cy.get('label[for="conta-destino"]').parent().as('campo-conta-destino')
-        cy.get('@campo-conta-destino').click()
-        cy.get('@campo-conta-destino').contains('Maria Oliveira').click()
+    })
 
-        cy.get('#valor').click().type('11')
+    it('Deve apresentar erro quando tentar trasferir mais que 5 mil sem o token ', () => {
 
-        cy.contains('button', 'Transferir').click()
+        cy.realizarTransferencia('João da Silva', 'Maria Oliveira', '5000.01')
 
-        cy.get('.toast').should('have.text', 'Transferência realizada!')
+        //assert
+        cy.verificarMensagemNoToast('Autenticação necessária para transferências acima de R$5.000,00.')
 
     })
 })
