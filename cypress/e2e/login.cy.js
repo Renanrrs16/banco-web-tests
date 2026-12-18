@@ -15,12 +15,12 @@ describe('Login', () => {
     cy.contains('h4', 'Realizar Transferência').should('be.visible')
   })
 
-    it('Login com dados inválidos deve apresentar mensagem de erro', () => {
+  it('Login com dados inválidos deve apresentar mensagem de erro', () => {
 
     //act
     cy.fazerloginComCredenciaisInvalidas()
 
     //assert
-   cy.VerificarMensagemNoToast('Erro no login. Tente novamente.')
+    cy.verificarMensagemNoToast('Erro no login. Tente novamente.')
   })
 })
